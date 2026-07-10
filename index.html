@@ -6,7 +6,7 @@
     <title>পরীক্ষার কাউন্টডাউন টাইমার — RGB লাইট</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style>
         /* ===== রিসেট ===== */
         * {
@@ -47,6 +47,18 @@
             animation: rgbBgPulse 12s ease-in-out infinite alternate;
         }
 
+        /* সূক্ষ্ম গ্রেইন টেক্সচার — প্রিমিয়াম ডেপথ */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.035;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            mix-blend-mode: overlay;
+        }
+
         @keyframes rgbBgPulse {
             0% {
                 transform: scale(1) rotate(0deg);
@@ -59,6 +71,144 @@
             100% {
                 transform: scale(1) rotate(-2deg);
                 opacity: 0.6;
+            }
+        }
+
+        /* ===== লাইভ ডেট/টাইম বার — সবার উপরে ===== */
+        .live-bar {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            background: linear-gradient(135deg, rgba(15, 22, 36, 0.92), rgba(22, 34, 54, 0.92));
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 18px;
+            padding: 14px 24px;
+            margin-bottom: 18px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+            overflow: hidden;
+        }
+
+        .live-bar::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #ff0055, #ff8800, #ffdd00, #00ff66, #0088ff, #aa44ff, #ff0055);
+            background-size: 300% 100%;
+            animation: rgbBorderSpin 6s linear infinite;
+            opacity: 0.8;
+        }
+
+        .live-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .live-dot-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(239, 68, 68, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.25);
+            padding: 4px 12px 4px 10px;
+            border-radius: 30px;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #ff3b5c;
+            box-shadow: 0 0 10px #ff3b5c, 0 0 20px #ff3b5c;
+            animation: livePulseDot 1.4s ease-in-out infinite;
+        }
+
+        @keyframes livePulseDot {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.4;
+                transform: scale(0.75);
+            }
+        }
+
+        .live-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            color: #ff6b85;
+            text-transform: uppercase;
+        }
+
+        .live-date {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #cbd8ea;
+            white-space: nowrap;
+        }
+
+        .live-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .live-time-icon {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .live-time {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: #f0f4ff;
+            background: rgba(0, 0, 0, 0.35);
+            padding: 6px 18px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            box-shadow: inset 0 0 16px rgba(0, 0, 0, 0.3), 0 0 18px rgba(0, 136, 255, 0.08);
+            text-shadow: 0 0 12px rgba(0, 200, 255, 0.35);
+        }
+
+        .live-time .period {
+            font-family: 'Hind Siliguri', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #8fb4ff;
+            margin-right: 6px;
+            letter-spacing: 0;
+            text-shadow: none;
+        }
+
+        @media (max-width: 640px) {
+            .live-bar {
+                padding: 12px 16px;
+                justify-content: center;
+                text-align: center;
+            }
+            .live-date {
+                font-size: 0.82rem;
+            }
+            .live-time {
+                font-size: 1rem;
+                padding: 5px 14px;
             }
         }
 
@@ -259,7 +409,7 @@
             box-shadow: 0 18px 50px rgba(0, 0, 0, 0.7), 0 0 40px rgba(255, 0, 100, 0.05);
         }
 
-        /* স্ট্যাটাস অনুযায়ী অতিরিক্ত গ্লো */
+        /* স্ট্যাটাস অনুযায়ী অতিরিক্ত গ্লো */
         .exam-card.status-upcoming {
             border-color: rgba(245, 158, 11, 0.15);
         }
@@ -415,7 +565,8 @@
         }
 
         .countdown-timer {
-            font-size: 1.2rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.15rem;
             font-weight: 700;
             font-variant-numeric: tabular-nums;
             letter-spacing: 0.5px;
@@ -430,6 +581,7 @@
         }
 
         .countdown-timer.finished-text {
+            font-family: 'Hind Siliguri', sans-serif;
             background: rgba(100, 116, 139, 0.2);
             font-size: 1rem;
             font-weight: 500;
@@ -450,6 +602,38 @@
             100% {
                 box-shadow: 0 0 30px rgba(16, 185, 129, 0.15), inset 0 0 20px rgba(0, 0, 0, 0.2);
             }
+        }
+
+        /* ===== প্রোগ্রেস বার (চলমান পরীক্ষার সময় কতটা পেরিয়েছে) ===== */
+        .progress-track {
+            height: 5px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 12px 0 10px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 10px;
+            width: 0%;
+            transition: width 1s linear;
+        }
+
+        .progress-fill.fill-upcoming {
+            background: rgba(245, 158, 11, 0.3);
+        }
+
+        .progress-fill.fill-ongoing {
+            background: linear-gradient(90deg, #0088ff, #00ff88);
+            box-shadow: 0 0 12px rgba(0, 255, 140, 0.5);
+        }
+
+        .progress-fill.fill-finished {
+            background: rgba(148, 163, 184, 0.35);
         }
 
         .divider {
@@ -533,6 +717,15 @@
             }
         }
 
+        /* গতি সংবেদনশীলতা — অ্যানিমেশন কমানো */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.001ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.001ms !important;
+            }
+        }
+
         /* ===== স্ক্রলবার ===== */
         ::-webkit-scrollbar {
             width: 6px;
@@ -552,6 +745,21 @@
 <body>
 
     <div class="container">
+        <!-- ===== লাইভ ডেট/টাইম বার — সবার উপরে ===== -->
+        <div class="live-bar">
+            <div class="live-bar-left">
+                <span class="live-dot-wrap">
+                    <span class="live-dot"></span>
+                    <span class="live-label">লাইভ</span>
+                </span>
+                <span class="live-date" id="liveDate">—</span>
+            </div>
+            <div class="live-bar-right">
+                <span class="live-time-icon">🕐</span>
+                <span class="live-time" id="liveTime">—</span>
+            </div>
+        </div>
+
         <!-- ===== হেডার + আরজিবি লাইট বক্স ===== -->
         <div class="header">
             <!-- RGB লাইট বক্স (হালকা) -->
@@ -567,7 +775,7 @@
 
             <h1>📚 পরীক্ষার সময়সূচী ও কাউন্টডাউন</h1>
             <p>ইতিহাস বিভাগ — ২০২৬ শিক্ষাবর্ষ</p>
-            <div class="time-note">⏰ ধরে নেওয়া সময়: শুরু সকাল ১০:০০ — শেষ দুপুর ০১:০০</div>
+            <div class="time-note">⏰ ধরে নেওয়া সময়: শুরু দুপুর ০১:৩০ — শেষ বিকাল ০৫:৩০</div>
         </div>
 
         <!-- ===== পরীক্ষার কার্ড ===== -->
@@ -582,7 +790,7 @@
             date: '2026-07-09'
         }, {
             code: '৪১১৫০৩',
-            name: 'দক্ষিণ এশিয়ার ইতিহাস (১৭৬৫-১৯৪৭)',
+            name: 'দক্ষিণ এশিয়ার ইতিহাস (১৭৬৫-১৯৪৭)',
             date: '2026-07-12'
         }, {
             code: '৪১১৫০৫',
@@ -590,15 +798,15 @@
             date: '2026-07-16'
         }, {
             code: '৪১১৫০৭',
-            name: 'রাশিয়া ও আমেরিকার ইতিহাস (১৭৭৬-১৯১৭) (নির্বাচিত বিষয়সমূহ)',
+            name: 'রাশিয়া ও আমেরিকার ইতিহাস (১৭৭৬-১৯১৭) (নির্বাচিত বিষয়সমূহ)',
             date: '2026-07-20'
         }, {
             code: '৪১১৫০৯',
-            name: 'সভ্যতার ইতিহাস (নির্বাচিত বিষয়সমূহ)',
+            name: 'সভ্যতার ইতিহাস (নির্বাচিত বিষয়সমূহ)',
             date: '2026-07-23'
         }, {
             code: '৪১১৫১১',
-            name: 'বাংলাদেশ: জাতীয় সংস্কৃতি ও ঐতিহ্য',
+            name: 'বাংলাদেশ: জাতীয় সংস্কৃতি ও ঐতিহ্য',
             date: '2026-07-26'
         }, {
             code: '৪১১৫১৩',
@@ -606,23 +814,43 @@
             date: '2026-07-30'
         }, {
             code: '৪১১৫১৫',
-            name: 'আধুনিক দূরপ্রাচ্য ও দক্ষিণ-পূর্ব এশিয়ার ইতিহাস',
+            name: 'আধুনিক দূরপ্রাচ্য ও দক্ষিণ-পূর্ব এশিয়ার ইতিহাস',
             date: '2026-08-03'
         }];
+
+        // পরীক্ষার শুরু ও শেষের সময় (২৪ ঘণ্টা ফরম্যাট) — দুপুর ০১:৩০ থেকে বিকাল ০৫:৩০
+        const EXAM_START_HM = '13:30:00';
+        const EXAM_END_HM = '17:30:00';
+
+        // ===== শেয়ার্ড বাংলা লেবেল =====
+        const WEEKDAYS_BN = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+        const MONTHS_BN = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর',
+            'নভেম্বর', 'ডিসেম্বর'
+        ];
+        const BN_DIGITS = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+
+        function toBanglaDigits(value) {
+            return String(value).replace(/[0-9]/g, d => BN_DIGITS[d]);
+        }
+
+        function getBanglaPeriod(hour) {
+            if (hour >= 0 && hour < 6) return 'রাত';
+            if (hour >= 6 && hour < 12) return 'সকাল';
+            if (hour >= 12 && hour < 15) return 'দুপুর';
+            if (hour >= 15 && hour < 18) return 'বিকাল';
+            if (hour >= 18 && hour < 20) return 'সন্ধ্যা';
+            return 'রাত';
+        }
 
         // ===== হেল্পার =====
         function getWeekdayBangla(dateStr) {
             const d = new Date(dateStr + 'T00:00:00');
-            const weekdays = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
-            return weekdays[d.getDay()];
+            return WEEKDAYS_BN[d.getDay()];
         }
 
         function formatDateBangla(dateStr) {
             const d = new Date(dateStr + 'T00:00:00');
-            const months = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর',
-                'নভেম্বর', 'ডিসেম্বর'
-            ];
-            return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
+            return `${d.getDate()} ${MONTHS_BN[d.getMonth()]} ${d.getFullYear()}`;
         }
 
         function padZero(num) {
@@ -654,14 +882,40 @@
             return `${padZero(hours)}ঘ ${padZero(minutes)}মি ${padZero(seconds)}সে`;
         }
 
+        function getProgressPercent(status, start, end) {
+            if (status === 'finished') return 100;
+            if (status === 'upcoming') return 0;
+            const now = new Date();
+            const total = end - start;
+            const elapsed = now - start;
+            return Math.min(100, Math.max(0, (elapsed / total) * 100));
+        }
+
+        // ===== লাইভ ডেট/টাইম বার =====
+        function updateLiveClock() {
+            const now = new Date();
+            const weekday = WEEKDAYS_BN[now.getDay()];
+            const dateStr = `${toBanglaDigits(now.getDate())} ${MONTHS_BN[now.getMonth()]}, ${toBanglaDigits(now.getFullYear())}`;
+            const hour24 = now.getHours();
+            const period = getBanglaPeriod(hour24);
+            let hour12 = hour24 % 12;
+            if (hour12 === 0) hour12 = 12;
+            const timeStr = `${toBanglaDigits(padZero(hour12))}:${toBanglaDigits(padZero(now.getMinutes()))}:${toBanglaDigits(padZero(now.getSeconds()))}`;
+
+            const dateEl = document.getElementById('liveDate');
+            const timeEl = document.getElementById('liveTime');
+            if (dateEl) dateEl.textContent = `আজ, ${weekday}, ${dateStr}`;
+            if (timeEl) timeEl.innerHTML = `<span class="period">${period}</span>${timeStr}`;
+        }
+
         // ===== রেন্ডার =====
         function renderCards() {
             const grid = document.getElementById('examGrid');
             grid.innerHTML = '';
 
             examsData.forEach((exam, index) => {
-                const startDateTime = `${exam.date}T10:00:00`;
-                const endDateTime = `${exam.date}T13:00:00`;
+                const startDateTime = `${exam.date}T${EXAM_START_HM}`;
+                const endDateTime = `${exam.date}T${EXAM_END_HM}`;
                 const start = new Date(startDateTime);
                 const end = new Date(endDateTime);
                 const { status, label, diff } = getStatusAndTimer(start, end);
@@ -697,6 +951,8 @@
                     timerIcon = '🏁';
                 }
 
+                const progressPercent = getProgressPercent(status, start, end);
+
                 card.innerHTML = `
                     <div class="card-header">
                         <span class="subject-code">${exam.code}</span>
@@ -711,10 +967,13 @@
                             <span class="label"><span class="icon">${timerIcon}</span> ${timerLabel}</span>
                             <span class="${timerClass}" id="timer-${index}">${timerDisplay}</span>
                         </div>
+                        <div class="progress-track">
+                            <div class="progress-fill fill-${status}" id="progress-${index}" style="width:${progressPercent}%"></div>
+                        </div>
                         <hr class="divider" />
                         <div class="time-labels">
                             <span><span class="dot-start"></span> শুরু: দুপুর ০১:৩০</span>
-                            <span><span class="dot-end"></span> শেষ: বিকেল ০৫:৩০</span>
+                            <span><span class="dot-end"></span> শেষ: বিকাল ০৫:৩০</span>
                         </div>
                     </div>
                 `;
@@ -726,8 +985,8 @@
         // ===== লাইভ আপডেট =====
         function updateTimers() {
             examsData.forEach((exam, index) => {
-                const startDateTime = `${exam.date}T10:00:00`;
-                const endDateTime = `${exam.date}T13:00:00`;
+                const startDateTime = `${exam.date}T${EXAM_START_HM}`;
+                const endDateTime = `${exam.date}T${EXAM_END_HM}`;
                 const start = new Date(startDateTime);
                 const end = new Date(endDateTime);
                 const { status, diff } = getStatusAndTimer(start, end);
@@ -755,6 +1014,12 @@
                             labelSpan.innerHTML = `<span class="icon">🏁</span> পরীক্ষা শেষ`;
                         }
                     }
+                    const progressEl = document.getElementById(`progress-${index}`);
+                    if (progressEl) {
+                        const percent = getProgressPercent(status, start, end);
+                        progressEl.style.width = `${percent}%`;
+                        progressEl.className = `progress-fill fill-${status}`;
+                    }
                 }
 
                 if (status === 'finished') {
@@ -768,10 +1033,13 @@
                     timerEl.className = 'countdown-timer';
                 }
             });
+
+            updateLiveClock();
         }
 
         // ===== বুট =====
         renderCards();
+        updateLiveClock();
         setInterval(updateTimers, 1000);
         window.addEventListener('load', updateTimers);
     </script>
