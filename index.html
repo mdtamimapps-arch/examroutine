@@ -1,47 +1,479 @@
-বাংলার ইতিহাস (১২০৪-১৮৫৭)
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>পরীক্ষার কাউন্টডাউন টাইমার</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-বিষয় কোড: ৪১১৫০১
+        body {
+            font-family: 'Hind Siliguri', sans-serif;
+            background: #f0f4f8;
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
 
-পরীক্ষার তারিখ: ০৯/০৭/২০২৬, বৃহস্পতিবার
+        .container {
+            max-width: 1300px;
+            width: 100%;
+        }
 
-দক্ষিণ এশিয়ার ইতিহাস (১৭৬৫-১৯৪৭)
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #0f2b4b, #1a4a76);
+            color: white;
+            padding: 30px 35px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 25px rgba(15, 43, 75, 0.3);
+            text-align: center;
+        }
 
-বিষয় কোড: ৪১১৫০৩
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
 
-পরীক্ষার তারিখ: ১২/০৭/২০২৬, রবিবার
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 300;
+        }
 
-ইউরোপের ইতিহাস (১৭৮৯-১৯১৯)
+        .header .time-note {
+            margin-top: 12px;
+            background: rgba(255, 255, 255, 0.15);
+            display: inline-block;
+            padding: 8px 25px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 400;
+            backdrop-filter: blur(4px);
+        }
 
-বিষয় কোড: ৪১১৫০৫
+        /* Grid */
+        .exam-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 25px;
+        }
 
-পরীক্ষার তারিখ: ১৬/০৭/২০২৬, বৃহস্পতিবার
+        /* Card */
+        .exam-card {
+            background: #ffffff;
+            border-radius: 18px;
+            padding: 22px 20px 25px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
+            transition: transform 0.25s ease, box-shadow 0.3s ease;
+            border-left: 6px solid #cbd5e1;
+            display: flex;
+            flex-direction: column;
+        }
 
-রাশিয়া ও আমেরিকার ইতিহাস (১৭৭৬-১৯১৭) (নির্বাচিত বিষয়সমূহ)
+        .exam-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.10);
+        }
 
-বিষয় কোড: ৪১১৫০৭
+        /* Status color borders */
+        .exam-card.status-upcoming {
+            border-left-color: #f59e0b;
+        }
+        .exam-card.status-ongoing {
+            border-left-color: #10b981;
+            background: #fafffe;
+        }
+        .exam-card.status-finished {
+            border-left-color: #94a3b8;
+            opacity: 0.8;
+        }
 
-পরীক্ষার তারিখ: ২০/০৭/২০২৬, সোমবার
+        /* Card Content */
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
 
-সভ্যতার ইতিহাস (নির্বাচিত বিষয়সমূহ)
+        .subject-code {
+            background: #eef2f6;
+            padding: 4px 14px;
+            border-radius: 30px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1e293b;
+            letter-spacing: 0.5px;
+        }
 
-বিষয় কোড: ৪১১৫০৯
+        .status-badge {
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 30px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
 
-পরীক্ষার তারিখ: ২৩/০৭/২০২৬, বৃহস্পতিবার
+        .status-badge.upcoming {
+            background: #fef3c7;
+            color: #b45309;
+        }
+        .status-badge.ongoing {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .status-badge.finished {
+            background: #e2e8f0;
+            color: #475569;
+        }
 
-বাংলাদেশ: জাতীয় সংস্কৃতি ও ঐতিহ্য
+        .subject-name {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #0f2b4b;
+            line-height: 1.4;
+            margin: 6px 0 10px 0;
+            flex: 1;
+        }
 
-বিষয় কোড: ৪১১৫১১
+        .exam-date {
+            font-size: 0.95rem;
+            color: #475569;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
 
-পরীক্ষার তারিখ: ২৬/০৭/২০২৬, রবিবার
+        .exam-date i {
+            font-style: normal;
+            display: inline-block;
+        }
 
-निम्নবর্গের ইতিহাস ও প্রতিরোধ আন্দোলন
+        .countdown-section {
+            background: #f8fafc;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-top: 6px;
+        }
 
-বিষয় কোড: ৪১১৫১৩
+        .countdown-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 6px 0;
+        }
 
-পরীক্ষার তারিখ: ৩০/০৭/২০২৬, বৃহস্পতিবার
+        .countdown-row .label {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #334155;
+        }
 
-আধুনিক দূরপ্রাচ্য ও দক্ষিণ-পূর্ব এশিয়ার ইতিহাস
+        .countdown-row .label .icon {
+            margin-right: 6px;
+        }
 
-বিষয় কোড: ৪১১৫১৫
+        .countdown-timer {
+            font-size: 1.3rem;
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.5px;
+            background: #1e293b;
+            color: #f8fafc;
+            padding: 2px 14px;
+            border-radius: 30px;
+            min-width: 100px;
+            text-align: center;
+        }
 
-পরীক্ষার তারিখ: ০৬/০৮/২০২৬, সোমবার
+        .countdown-timer.finished-text {
+            background: #64748b;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .divider {
+            border: none;
+            border-top: 1px dashed #d1d9e6;
+            margin: 8px 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .exam-grid {
+                grid-template-columns: 1fr;
+            }
+            .countdown-timer {
+                font-size: 1.0rem;
+                min-width: 80px;
+            }
+            .subject-name {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Scrollbar style */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1a4a76;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📚 পরীক্ষার সময়সূচী ও কাউন্টডাউন</h1>
+            <p>ইতিহাস বিভাগ — ২০২৬ শিক্ষাবর্ষ</p>
+            <div class="time-note">⏰ ধরে নেওয়া সময়: শুরু সকাল ১০:০০ — শেষ দুপুর ০১:০০</div>
+        </div>
+
+        <!-- Exam Cards Grid -->
+        <div class="exam-grid" id="examGrid"></div>
+    </div>
+
+    <script>
+        // -------- ডেটা (আপনার দেওয়া তথ্য) --------
+        const examsData = [{
+            code: '৪১১৫০১',
+            name: 'বাংলার ইতিহাস (১২০৪-১৮৫৭)',
+            date: '2026-07-09'
+        }, {
+            code: '৪১১৫০৩',
+            name: 'দক্ষিণ এশিয়ার ইতিহাস (১৭৬৫-১৯৪৭)',
+            date: '2026-07-12'
+        }, {
+            code: '৪১১৫০৫',
+            name: 'ইউরোপের ইতিহাস (১৭৮৯-১৯১৯)',
+            date: '2026-07-16'
+        }, {
+            code: '৪১১৫০৭',
+            name: 'রাশিয়া ও আমেরিকার ইতিহাস (১৭৭৬-১৯১৭) (নির্বাচিত বিষয়সমূহ)',
+            date: '2026-07-20'
+        }, {
+            code: '৪১১৫০৯',
+            name: 'সভ্যতার ইতিহাস (নির্বাচিত বিষয়সমূহ)',
+            date: '2026-07-23'
+        }, {
+            code: '৪১১৫১১',
+            name: 'বাংলাদেশ: জাতীয় সংস্কৃতি ও ঐতিহ্য',
+            date: '2026-07-26'
+        }, {
+            code: '৪১১৫১৩',
+            name: 'নিম্নবর্গের ইতিহাস ও প্রতিরোধ আন্দোলন',
+            date: '2026-07-30'
+        }, {
+            code: '৪১১৫১৫',
+            name: 'আধুনিক দূরপ্রাচ্য ও দক্ষিণ-পূর্ব এশিয়ার ইতিহাস',
+            date: '2026-08-06'
+        }];
+
+        // -------- ইউটিলিটি ফাংশন --------
+        function getWeekdayBangla(dateStr) {
+            const d = new Date(dateStr + 'T00:00:00');
+            const weekdays = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+            return weekdays[d.getDay()];
+        }
+
+        function formatDateBangla(dateStr) {
+            const d = new Date(dateStr + 'T00:00:00');
+            const months = ['জানুয়ারি', 'ফেব্রুয়ারি', 'মার্চ', 'এপ্রিল', 'মে', 'জুন', 'জুলাই', 'আগস্ট', 'সেপ্টেম্বর', 'অক্টোবর', 'নভেম্বর', 'ডিসেম্বর'];
+            const day = d.getDate();
+            const month = months[d.getMonth()];
+            const year = d.getFullYear();
+            return `${day} ${month} ${year}`;
+        }
+
+        function padZero(num) {
+            return String(num).padStart(2, '0');
+        }
+
+        function getStatusAndTimer(startDate, endDate) {
+            const now = new Date();
+            const start = new Date(startDate);
+            const end = new Date(endDate);
+
+            if (now < start) {
+                const diff = start - now;
+                return { status: 'upcoming', label: 'অপেক্ষমান', diff, target: start };
+            } else if (now >= start && now < end) {
+                const diff = end - now;
+                return { status: 'ongoing', label: 'চলমান', diff, target: end };
+            } else {
+                return { status: 'finished', label: 'সমাপ্ত', diff: 0, target: null };
+            }
+        }
+
+        function formatCountdown(diff) {
+            if (diff <= 0) return '০০:০০:০০';
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            if (days > 0) {
+                return `${days}দ ${padZero(hours)}ঘ ${padZero(minutes)}মি ${padZero(seconds)}সে`;
+            }
+            return `${padZero(hours)}ঘ ${padZero(minutes)}মি ${padZero(seconds)}সে`;
+        }
+
+        // -------- রেন্ডার ফাংশন --------
+        function renderCards() {
+            const grid = document.getElementById('examGrid');
+            grid.innerHTML = '';
+
+            examsData.forEach((exam, index) => {
+                const startDateTime = `${exam.date}T10:00:00`;
+                const endDateTime = `${exam.date}T13:00:00`;
+
+                const start = new Date(startDateTime);
+                const end = new Date(endDateTime);
+
+                const { status, label, diff, target } = getStatusAndTimer(start, end);
+
+                const card = document.createElement('div');
+                card.className = `exam-card status-${status}`;
+                card.id = `card-${index}`;
+
+                const weekday = getWeekdayBangla(exam.date);
+                const formattedDate = formatDateBangla(exam.date);
+
+                // টাইমার টেক্সট (প্রাথমিক)
+                let timerDisplay = '';
+                let timerClass = 'countdown-timer';
+                if (status === 'finished') {
+                    timerDisplay = '✅ সমাপ্ত';
+                    timerClass += ' finished-text';
+                } else if (diff > 0) {
+                    timerDisplay = formatCountdown(diff);
+                } else {
+                    timerDisplay = '০০:০০:০০';
+                }
+
+                // কোন টাইমার দেখাব (শুরু না শেষ)
+                let timerLabel = '';
+                let timerIcon = '';
+                if (status === 'upcoming') {
+                    timerLabel = 'শুরু হতে বাকি';
+                    timerIcon = '⏳';
+                } else if (status === 'ongoing') {
+                    timerLabel = 'শেষ হতে বাকি';
+                    timerIcon = '⌛';
+                } else {
+                    timerLabel = 'পরীক্ষা শেষ';
+                    timerIcon = '🏁';
+                }
+
+                card.innerHTML = `
+                    <div class="card-header">
+                        <span class="subject-code">${exam.code}</span>
+                        <span class="status-badge ${status}">${label}</span>
+                    </div>
+                    <div class="subject-name">${exam.name}</div>
+                    <div class="exam-date">
+                        <span>📅 ${formattedDate}, ${weekday}</span>
+                    </div>
+                    <div class="countdown-section">
+                        <div class="countdown-row">
+                            <span class="label"><span class="icon">${timerIcon}</span> ${timerLabel}</span>
+                            <span class="${timerClass}" id="timer-${index}">${timerDisplay}</span>
+                        </div>
+                        <hr class="divider">
+                        <div style="display:flex; justify-content:space-between; font-size:0.8rem; color:#64748b; padding:0 4px;">
+                            <span>🔵 শুরু: সকাল ১০:০০</span>
+                            <span>🔴 শেষ: দুপুর ০১:০০</span>
+                        </div>
+                    </div>
+                `;
+
+                grid.appendChild(card);
+            });
+        }
+
+        // -------- লাইভ আপডেট (প্রতি সেকেন্ড) --------
+        function updateTimers() {
+            examsData.forEach((exam, index) => {
+                const startDateTime = `${exam.date}T10:00:00`;
+                const endDateTime = `${exam.date}T13:00:00`;
+                const start = new Date(startDateTime);
+                const end = new Date(endDateTime);
+                const { status, diff } = getStatusAndTimer(start, end);
+
+                const timerElement = document.getElementById(`timer-${index}`);
+                if (!timerElement) return;
+
+                // কার্ডের ক্লাস আপডেট (বর্ডার কালার)
+                const card = document.getElementById(`card-${index}`);
+                if (card) {
+                    card.className = `exam-card status-${status}`;
+                    const badge = card.querySelector('.status-badge');
+                    if (badge) {
+                        badge.className = `status-badge ${status}`;
+                        if (status === 'upcoming') badge.textContent = 'অপেক্ষমান';
+                        else if (status === 'ongoing') badge.textContent = 'চলমান';
+                        else badge.textContent = 'সমাপ্ত';
+                    }
+                    // লেবেল ও আইকন আপডেট
+                    const labelSpan = card.querySelector('.countdown-row .label');
+                    const iconSpan = card.querySelector('.countdown-row .label .icon');
+                    if (labelSpan) {
+                        if (status === 'upcoming') {
+                            labelSpan.innerHTML = `<span class="icon">⏳</span> শুরু হতে বাকি`;
+                        } else if (status === 'ongoing') {
+                            labelSpan.innerHTML = `<span class="icon">⌛</span> শেষ হতে বাকি`;
+                        } else {
+                            labelSpan.innerHTML = `<span class="icon">🏁</span> পরীক্ষা শেষ`;
+                        }
+                    }
+                }
+
+                // টাইমার টেক্সট আপডেট
+                if (status === 'finished') {
+                    timerElement.textContent = '✅ সমাপ্ত';
+                    timerElement.className = 'countdown-timer finished-text';
+                } else if (diff > 0) {
+                    timerElement.textContent = formatCountdown(diff);
+                    timerElement.className = 'countdown-timer';
+                } else {
+                    timerElement.textContent = '০০:০০:০০';
+                    timerElement.className = 'countdown-timer';
+                }
+            });
+        }
+
+        // -------- প্রথম রেন্ডার ও ইন্টারভাল সেট --------
+        renderCards();
+        setInterval(updateTimers, 1000);
+
+        // পেজ লোডের পর তাৎক্ষণিক আপডেট
+        window.addEventListener('load', function() {
+            updateTimers();
+        });
+    </script>
+</body>
+</html>
